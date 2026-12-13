@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{equation}{}{}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{A continuum-wise hyperbolic homeomorphism with a Cantor set of fixed points}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Artigue, Carvalho, Cordeiro and Vieitez asked whether a continuum-wise hyperbolic homeomorphism can have infinitely
+many periodic points of the same period, and in particular infinitely many fixed points. We construct a
+continuum-wise hyperbolic homeomorphism of a Peano continuum whose fixed point set is a Cantor set. The space is a
+compact extension of the torus over the linear Anosov map given by the matrix with rows $(2,1)$ and $(1,1)$, with binary
+coordinates that are switched on only inside small squares around the fixed point of the base. Because these
+coordinates vanish on the edges of the squares, they can be changed along local stable and unstable continua, which
+gives the local product structure. By a theorem of the same authors, the example is not cw$_N$-hyperbolic for any $N$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} continuum-wise expansive, continuum-wise hyperbolic, periodic points, local product
+structure, Anosov automorphism.\\
+\textbf{MSC 2020:} 37B05, 37D20, 54H20.
+
+\section{Introduction}
+
+Let $f$ be a homeomorphism of a compact metric space $(X,d)$. For $c>0$ and $x\in X$ the local stable and unstable sets
+are
+\begin{gather*}
+W^s_c(x)=\{y\in X: d(f^nx,f^ny)\le c\ \text{for all } n\ge0\},\\
+W^u_c(x)=\{y\in X: d(f^{-n}x,f^{-n}y)\le c\ \text{for all } n\ge0\},
+\end{gather*}
+and $C^s_c(x)$, $C^u_c(x)$ denote the connected components of $x$ in $W^s_c(x)$ and $W^u_c(x)$. Kato~\cite{Kato93}
+called $f$ continuum-wise expansive if there is $c>0$ such that every nondegenerate continuum $C\subset X$ has
+$\diam f^n(C)>c$ for some $n\in\Z$. We use the equivalent form of Artigue, Carvalho, Cordeiro and
+Vieitez~\cite[Definition~1]{ACCV}: there is $c>0$ such that $W^s_c(x)\cap W^u_c(x)$ is totally disconnected for every
+$x\in X$.
+
+\begin{definition}[{\cite[Definition~2]{ACCV}}]
+A homeomorphism $f$ has the \emph{cw-local-product-structure} if for every $\varepsilon>0$ there is $\delta>0$ such that
+$C^s_\varepsilon(x)\cap C^u_\varepsilon(y)\ne\varnothing$ whenever $d(x,y)<\delta$. A continuum-wise expansive
+homeomorphism with this property is \emph{continuum-wise hyperbolic}, or cw-hyperbolic.
+\end{definition}
+
+The basic examples of cw-hyperbolic homeomorphisms are the expansive homeomorphisms with the shadowing property on
+Peano continua, and the pseudo-Anosov map of the sphere obtained from a linear Anosov map of the torus by the
+antipodal quotient \cite{ACCV}. An expansive homeomorphism has only finitely many periodic points of each period, and
+Artigue, Carvalho, Cordeiro and Vieitez asked whether this survives in the cw-hyperbolic setting
+\cite[Question~2]{ACCV}: \emph{does there exist a cw-hyperbolic homeomorphism with an infinite number of periodic points
+with the same period, and one with an infinite number of fixed points?} They proved that the answer is negative under
+cw$_N$-expansiveness, that is, when there are $c>0$ and $N\in\N$ such that $C^s_c(x)\cap C^u_c(x)$ has at most $N$ points for every $x$
+\cite[Definition~4 and Theorem~4.2]{ACCV}. The identity map of a Cantor set is continuum-wise expansive and has a
+Cantor set of fixed points, but it has no local product structure; Carvalho, Oprocha and Rego point to this example
+when they ask whether jointly continuous stable and unstable holonomies force finitely many periodic points of each
+period \cite[Section~5, Question~1]{COR}. Achigar, Artigue and Vieitez constructed a cw-expansive homeomorphism of the
+torus with infinitely many fixed points \cite{AAV}, and Artigue, Carvalho, Cordeiro and Vieitez showed that it is not
+cw-hyperbolic \cite[Section~4]{ACCV}. On surfaces, the cw$_F$-hyperbolic homeomorphisms are exactly the
+pseudo-Anosov maps whose singularities are spines, and each of them is conjugate to an Anosov automorphism of the torus
+or to the quotient on the sphere of a hyperbolic affine map of the torus \cite{ACOS}; in particular each has finitely
+many periodic points of each period. Earlier results on cw$_F$-hyperbolic surface homeomorphisms are in
+\cite{ACS,CR}.
+
+We answer both parts of \cite[Question~2]{ACCV} affirmatively.
+
+\begin{theorem}\label{thm:main}
+There is a continuum-wise hyperbolic homeomorphism $f$ of a Peano continuum $X$ whose fixed point set is homeomorphic to
+the Cantor set. In particular, for every $n\ge1$ the set of periodic points of period $n$ is infinite.
+\end{theorem}
+
+Since a cw$_N$-hyperbolic homeomorphism has finitely many fixed points \cite[Theorem~4.2]{ACCV}, we also obtain an
+answer to \cite[Question~3]{ACCV}.
+
+\begin{corollary}\label{cor:notN}
+The homeomorphism of \cref{thm:main} is cw-hyperbolic and is not cw$_N$-hyperbolic for any $N\in\N$.
+\end{corollary}
+
+In fact more is true: at each fixed point $x$ and for every $c>0$ the set $C^s_c(x)\cap C^u_c(x)$ contains a Cantor set
+(\cref{prop:cantor}), so $f$ is not even cw$_F$-expansive in the sense of \cite{ACS}.
+
+The construction starts from the linear Anosov map $G$ of the torus $B=\R^2/\Z^2$ and adds countably many binary
+coordinates, indexed by a level $\ell\ge1$ and a time $i\in\Z$. The coordinate of index $(\ell,i)$ at a base point $y$ is
+multiplied by a tent function $H_\ell(G^iy)$ supported in a square of size about $2^{-\ell}$ around the fixed point of
+$G$, and the map shifts the time index. At the fixed point every coordinate is free, and the fixed points of the
+extension are the codes that are constant in time, a Cantor set. The masks make the local product structure possible:
+two codes that differ at an index can be joined along a stable or an unstable segment of the base that crosses an edge
+of the corresponding square, where the coordinate is zero. Without the masks this fails; see \cref{rem:product}.
+
+\Cref{sec:construction} gives the construction, \cref{sec:expansive} proves continuum-wise expansiveness and computes
+the fixed points, \cref{sec:product} proves the local product structure, and \cref{sec:proof} completes the proof.
+\Cref{sec:open} lists open problems, and \cref{app:notation} collects the notation.
+
+\section{The construction}\label{sec:construction}
+
+Let $B=\R^2/\Z^2$, let $o$ be the image of the origin, and let $G\colon B\to B$ be the automorphism induced by
+\[
+A=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\]
+Its eigenvalues are $\lambda^{-1}$ and $\lambda$ with $\lambda=(3+\sqrt5)/2$. Since $A$ is symmetric, we may choose
+orthonormal eigenvectors $e_s$ and $e_u$ for $\lambda^{-1}$ and $\lambda$. Write $v=v_se_s+v_ue_u$ for $v\in\R^2$ and
+put $\|v\|_*=\max\{|v_s|,|v_u|\}$. Then $\|Av\|_*\le\lambda\|v\|_*$ and $\|v\|_*\ge|v|/\sqrt2$, where $|\cdot|$ is the
+Euclidean norm. Let $d_B$ be the metric on $B$ induced by $\|\cdot\|_*$, and let $\kappa$ be the least $\|\cdot\|_*$-norm
+of a nonzero vector of $\Z^2$; then $\kappa\ge1/\sqrt2$. If $\tilde y,\tilde y'\in\R^2$ are lifts of $y,y'\in B$ with
+$\|\tilde y-\tilde y'\|_*<\kappa/2$, then $d_B(y,y')=\|\tilde y-\tilde y'\|_*$.
+
+\subsection*{Masks}
+For $\ell\ge1$ let $r_\ell=2^{-\ell}/10$ and
+\[
+H_\ell(y)=\max\{1-d_B(y,o)/r_\ell,\,0\}\qquad(y\in B).
+\]
+Since $2r_\ell<\kappa$, the set $\{H_\ell>0\}$ is the image of the open square $\{|v_s|<r_\ell,\ |v_u|<r_\ell\}$, on which
+$H_\ell(v)=1-\|v\|_*/r_\ell$, and $H_\ell$ vanishes on the image of the boundary of this square. Each function
+$H_\ell\circ G^i$ ($i\in\Z$) is continuous and takes the value $0$ somewhere on $B$.
+
+\subsection*{The space}
+Let $\N=\{1,2,\dots\}$, $\mathcal I=\N\times\Z$ and $\Omega=\{0,1\}^{\mathcal I}$ with the product topology. Let
+$S$ be the shift $(S\omega)_{\ell,i}=\omega_{\ell,i+1}$, which acts in the same way on $[0,1]^{\mathcal I}$. Put
+\[
+w_{\ell,i}=\tfrac13\,2^{-\ell}2^{-|i|},\qquad \sum_{(\ell,i)\in\mathcal I}w_{\ell,i}=1,
+\]
+and give $B\times[0,1]^{\mathcal I}$ the metric
+\[
+d\bigl((y,b),(y',b')\bigr)=d_B(y,y')+\sum_{(\ell,i)\in\mathcal I}w_{\ell,i}\,|b_{\ell,i}-b'_{\ell,i}|,
+\]
+which induces the product topology. Define the continuous map
+\[
+F\colon B\times\Omega\to B\times[0,1]^{\mathcal I},\qquad F(y,\omega)=\bigl(y,\,(H_\ell(G^iy)\,\omega_{\ell,i})_{(\ell,i)\in\mathcal I}\bigr),
+\]
+and let $X=F(B\times\Omega)$, a compact metric space. The homeomorphism $(y,b)\mapsto(Gy,Sb)$ of
+$B\times[0,1]^{\mathcal I}$ satisfies
+\[
+(G\times S)\bigl(F(y,\omega)\bigr)=\bigl(Gy,\,(H_\ell(G^{i+1}y)\,\omega_{\ell,i+1})\bigr)=F(Gy,S\omega),
+\]
+and similarly $(G\times S)^{-1}F(y,\omega)=F(G^{-1}y,S^{-1}\omega)$. Hence it maps $X$ onto $X$, and we let
+$f\colon X\to X$ be its restriction. The projection $\pi\colon X\to B$, $\pi(y,b)=y$, is $1$-Lipschitz and satisfies
+$\pi\circ f=G\circ\pi$.
+
+\section{Continuum-wise expansiveness and fixed points}\label{sec:expansive}
+
+\begin{proposition}\label{prop:cwexp}
+Let $0<c<\kappa/(1+\lambda)$. For every $x\in X$ the set $W^s_c(x)\cap W^u_c(x)$ is contained in $\pi^{-1}(\pi(x))$ and
+is totally disconnected. In particular $f$ is continuum-wise expansive.
+\end{proposition}
+
+\begin{proof}
+Let $x'\in W^s_c(x)\cap W^u_c(x)$, and let $y_n=\pi(f^nx)=G^n\pi(x)$ and $y'_n=\pi(f^nx')$. Since $\pi$ is $1$-Lipschitz,
+$d_B(y_n,y'_n)\le c$ for every $n\in\Z$. Let $\xi_n\in\R^2$ be the lift of $y'_n-y_n$ with $\|\xi_n\|_*\le c$; it is unique
+because $2c<\kappa$. The vector $\xi_{n+1}-A\xi_n$ lies in $\Z^2$ and has norm at most $(1+\lambda)c<\kappa$, so it is $0$.
+Thus $\xi_n=A^n\xi_0$ for all $n\in\Z$, and the bound $\|A^n\xi_0\|_*\le c$ for all $n$ forces both coordinates of $\xi_0$
+to vanish. Hence $\pi(x')=\pi(x)$.
+
+Over a point $y\in B$ the fiber $\pi^{-1}(y)$ consists of the points $(y,b)$ with $b_{\ell,i}\in\{0,H_\ell(G^iy)\}$ for every
+$(\ell,i)$, so it is a subset of a product of sets with at most two points and is totally disconnected.
+\end{proof}
+
+\begin{proposition}\label{prop:fix}
+The fixed point set of $f$ is $\{F(o,\omega):\omega_{\ell,i}=\omega_{\ell,0}\ \text{for all }(\ell,i)\in\mathcal I\}$, and it
+is homeomorphic to $\{0,1\}^{\N}$.
+\end{proposition}
+
+\begin{proof}
+If $f(y,b)=(y,b)$ then $Gy=y$. A lift $\tilde y$ satisfies $(A-I)\tilde y\in\Z^2$, and since $\det(A-I)=-1$ the
+matrix $A-I$ is invertible over $\Z$, so $\tilde y\in\Z^2$ and $y=o$. As $G^io=o$ and $H_\ell(o)=1$, we have
+$F(o,\omega)=(o,\omega)$, so $F$ is injective on $\{o\}\times\Omega$ and the fixed points are the points $(o,\omega)$
+with $S\omega=\omega$. These are the codes with $\omega_{\ell,i}$ independent of $i$, and $\omega\mapsto(\omega_{\ell,0})_\ell$
+is a homeomorphism from this set onto $\{0,1\}^{\N}$.
+
+For $n\ge1$, the points $(o,\omega)$ with $\omega_{\ell,i+n}=\omega_{\ell,i}$ for all $(\ell,i)$ are the fixed points of
+$f^n$ over $o$, and those whose code has least shift period exactly $n$ form an infinite set (for $n\ge2$ already the
+codes with $\omega_{1,i}=1$ exactly when $n$ divides $i$, and arbitrary time-independent values on the levels $\ell\ge2$,
+give infinitely many). So $f$ has infinitely many periodic points of least period $n$ for every $n\ge1$.
+\end{proof}
+
+\section{The local product structure}\label{sec:product}
+
+For $\alpha\in\Omega$ and $D\subset\mathcal I$ let $\Omega_D(\alpha)$ be the set of $\omega\in\Omega$ that agree with $\alpha$
+outside $D$.
+
+\begin{lemma}\label{lem:chain}
+Let $E\subset B$ be a continuum, $\alpha\in\Omega$ and $D\subset\mathcal I$, and assume that for each $(\ell,i)\in D$ the
+function $H_\ell\circ G^i$ vanishes at some point of $E$. Then $F(E\times\Omega_D(\alpha))$ is a continuum.
+\end{lemma}
+
+\begin{proof}
+It is compact as a continuous image of a compact set. Suppose first that $D$ is finite. Each set $F(E\times\{\omega\})$
+is connected. If $\omega,\omega'\in\Omega_D(\alpha)$ differ only at one index $(\ell,i)\in D$, choose $e\in E$ with
+$H_\ell(G^ie)=0$; then $F(e,\omega)=F(e,\omega')$, so $F(E\times\{\omega\})$ and $F(E\times\{\omega'\})$ meet. Any two
+elements of the finite set $\Omega_D(\alpha)$ are joined by a chain of such single changes, so the union
+$F(E\times\Omega_D(\alpha))$ is connected.
+
+In general let $D_1\subset D_2\subset\cdots$ be finite sets with union $D$. The sets $F(E\times\Omega_{D_k}(\alpha))$ are
+connected and all contain $F(E\times\{\alpha\})$, so their union $U$ is connected. The union of the sets
+$\Omega_{D_k}(\alpha)$ is dense in $\Omega_D(\alpha)$, hence $U$ is dense in $F(E\times\Omega_D(\alpha))$, and the latter is
+connected as it lies between $U$ and its closure.
+\end{proof}
+
+Applied with $E=B$ and $D=\mathcal I$, \cref{lem:chain} shows that $X=F(B\times\Omega)$ is connected.
+
+\begin{remark}\label{rem:product}
+The masks are what make the local product structure possible. For the map $G\times S$ on $B\times\Omega$ (no masks), or
+for $G\times\mathrm{id}$ on $B\times K$ with $K$ a Cantor set, a connected set lies in a single slice $B\times\{\omega\}$, so
+two points in different slices are never joined by a local stable continuum followed by a local unstable continuum.
+In $X$ two codes that differ at $(\ell,i)$ give the same point wherever $H_\ell\circ G^i$ vanishes, and the stable and
+unstable segments of the base reach such points.
+\end{remark}
+
+\begin{proposition}\label{prop:product}
+For every $r>0$ there is $\delta>0$ such that $C^s_r(x)\cap C^u_r(y)\ne\varnothing$ whenever $x,y\in X$ and $d(x,y)<\delta$.
+\end{proposition}
+
+\begin{proof}
+Given nearby points $x$ and $y$, we bracket their base points along the stable and unstable directions. The stable arc
+of the bracket carries the coordinates of negative time in which $x$ and $y$ differ, and the unstable arc those of
+positive time. Each such coordinate vanishes somewhere on its arc, so \cref{lem:chain} turns each arc into a continuum,
+and the two continua meet over the bracket point. Coordinates of large weight are handled by the threshold $\theta$.
+
+\emph{Choice of constants.} Fix $r>0$. By uniform continuity of $F$ there is $a\in(0,\kappa/8)$ such that
+\begin{equation}\label{eq:equicont}
+d_B(p,q)\le2a\ \Longrightarrow\ d\bigl(F(p,\omega),F(q,\omega)\bigr)<r/4\qquad(p,q\in B,\ \omega\in\Omega).
+\end{equation}
+Choose $P,J\in\N$ with
+\[
+\sum_{\ell>P}\sum_{i\in\Z}w_{\ell,i}=2^{-P}<\frac r8,\qquad
+\sum_{\ell\ge1}\sum_{|i|>J}w_{\ell,i}=\tfrac23\,2^{-J}<\frac r8,\qquad r_{P+1}<\frac a2,\qquad r_1\lambda^{-J}<\frac a2,
+\]
+and let $Q=\{(\ell,i):1\le\ell\le P,\ |i|\le J\}$. Choose $\theta$ with $0<\theta<\min\{1,r/6\}$ and
+$\theta r_1\lambda^J<a/2$. Finally choose $\delta$ with $0<\delta<a$ and $\delta<(\theta/2)\min_{(\ell,i)\in Q}w_{\ell,i}$ such that
+$|H_\ell(G^ip)-H_\ell(G^iq)|<\theta/2$ for all $(\ell,i)\in Q$ whenever $d_B(p,q)<\delta$.
+
+\emph{The bracket in the base.} Let $x=F(u,\alpha)$ and $y=F(v,\beta)$ with $d(x,y)<\delta$. Then $d_B(u,v)<\delta$, and we
+choose lifts $\tilde u,\tilde v$ with $\|\tilde u-\tilde v\|_*<\delta$. Let $\tilde z=\tilde v_se_s+\tilde u_ue_u$ and let $z$ be
+its image in $B$. Then $\tilde z-\tilde u$ is a multiple of $e_s$ and $\tilde z-\tilde v$ a multiple of $e_u$, both of norm
+less than $\delta$; in particular $d_B(u,z)<\delta$ and $d_B(v,z)<\delta$. Let
+\[
+E^s=\{\tilde z+te_s:|t|\le a\},\qquad E^u=\{\tilde z+te_u:|t|\le a\},
+\]
+taken modulo $\Z^2$. These are arcs in $B$ through $z$, with $u\in E^s$ and $v\in E^u$.
+
+\emph{Assignment of the discrepancies.} Call $(\ell,i)$ active if $H_\ell(G^iz)>0$. We assign each active index with
+$\alpha_{\ell,i}\ne\beta_{\ell,i}$ to a set $D^s$ or $D^u$ as follows, and we check that $H_\ell\circ G^i$ vanishes on $E^s$ for
+indices in $D^s$ and on $E^u$ for indices in $D^u$. Let $\tilde w$ be the lift of $G^iz$ in the open square
+$\{\|\cdot\|_*<r_\ell\}$, so that $H_\ell(G^iz)=1-\|\tilde w\|_*/r_\ell$.
+\begin{enumerate}
+\item If $(\ell,i)\notin Q$, put it in $D^s$ when $i\le0$ and in $D^u$ when $i>0$. Suppose $i\le0$. Moving from $\tilde w$
+along $\pm e_s$ by $r_\ell-|\tilde w_s|\le r_\ell$ reaches the edge $|v_s|=r_\ell$ of the square, where $H_\ell$ vanishes.
+Since $\tilde w$ and $A^i\tilde z$ differ by a vector of $\Z^2$ and $A^ie_s=\lambda^{|i|}e_s$, this point is, modulo
+$\Z^2$, the image under $G^i$ of the point of $E^s$ with parameter $|t|\le r_\ell\lambda^{-|i|}$.
+If $\ell>P$ this is at most $r_{P+1}<a/2$; if $\ell\le P$ then $|i|>J$ and it is at most $r_1\lambda^{-J}<a/2$. The case
+$i>0$ is the same with $e_u$, $E^u$ and $A^ie_u=\lambda^ie_u$.
+\item If $(\ell,i)\in Q$, then $H_\ell(G^iz)<\theta$. Otherwise $H_\ell(G^iu)>\theta/2$ and $H_\ell(G^iv)>\theta/2$, because
+$u$ and $v$ are within $\delta$ of $z$; as $\alpha_{\ell,i}\ne\beta_{\ell,i}$, the $(\ell,i)$ coordinates of $x$ and $y$ are $0$
+and a number larger than $\theta/2$, so $d(x,y)>w_{\ell,i}\theta/2>\delta$, a contradiction. Put $(\ell,i)$ in $D^s$ if
+$\|\tilde w\|_*=|\tilde w_s|$ and in $D^u$ otherwise. In the first case moving along $\pm e_s$ by
+$r_\ell-\|\tilde w\|_*=r_\ell H_\ell(G^iz)<r_\ell\theta$ reaches an edge of the square, and this point is $G^i$ of the point of
+$E^s$ with parameter $|t|<r_\ell\theta\lambda^{i}\le\theta r_1\lambda^J<a/2$. The second case is symmetric. Moreover
+$H_\ell(G^iu)<3\theta/2$ and $H_\ell(G^iv)<3\theta/2$.
+\end{enumerate}
+
+\emph{The two continua.} Let $K^s=F(E^s\times\Omega_{D^s}(\alpha))$ and $K^u=F(E^u\times\Omega_{D^u}(\beta))$. By
+\cref{lem:chain} these are continua, and $x\in K^s$, $y\in K^u$. They meet over $z$: define $\gamma\in\Omega_{D^s}(\alpha)$
+by $\gamma_{\ell,i}=\beta_{\ell,i}$ for $(\ell,i)\in D^s$ and $\gamma_{\ell,i}=\alpha_{\ell,i}$ otherwise, and
+$\gamma'\in\Omega_{D^u}(\beta)$ by $\gamma'_{\ell,i}=\alpha_{\ell,i}$ for $(\ell,i)\in D^u$ and $\gamma'_{\ell,i}=\beta_{\ell,i}$
+otherwise. At an active index $\gamma$ and $\gamma'$ agree: both equal the common value if $\alpha_{\ell,i}=\beta_{\ell,i}$, both
+equal $\beta_{\ell,i}$ on $D^s$ and both equal $\alpha_{\ell,i}$ on $D^u$. At an inactive index the coordinate of $F(z,\cdot)$
+is $0$. Hence $F(z,\gamma)=F(z,\gamma')\in K^s\cap K^u$.
+
+\emph{$K^s\subset W^s_r(x)$.} Let $p=F(y',\omega)$ with $y'\in E^s$ and $\omega\in\Omega_{D^s}(\alpha)$, and let $n\ge0$.
+Then $f^np=F(G^ny',S^n\omega)$ and $f^nx=F(G^nu,S^n\alpha)$. The points $y'$ and $u$ lie on $E^s$ at parameter distance at
+most $a+\delta<2a$, and $G^n$ contracts the $e_s$ direction, so $d_B(G^ny',G^nu)<2a$ and by \eqref{eq:equicont}
+\[
+d\bigl(F(G^ny',S^n\omega),F(G^nu,S^n\omega)\bigr)<r/4.
+\]
+The points $F(G^nu,S^n\omega)$ and $F(G^nu,S^n\alpha)$ differ only at indices $(\ell,i-n)$ with $(\ell,i)\in D^s$, where the
+coordinates differ by $H_\ell(G^iu)$. The contribution of the indices with $\ell>P$ is less than $r/8$. If $\ell\le P$ and
+$(\ell,i)\notin Q$, then $i<-J$ by the assignment rule, so $|i-n|>J$, and these contribute less than $r/8$. The indices
+in $Q$ contribute at most $3\theta/2<r/4$, since the weights sum to $1$. Altogether $d(f^np,f^nx)<3r/4$, so
+$K^s\subset W^s_r(x)$, and since $K^s$ is connected and contains $x$, $K^s\subset C^s_r(x)$.
+
+\emph{$K^u\subset W^u_r(y)$.} The same argument with $f^{-n}$, $n\ge0$, the contraction of $e_u$ under $G^{-1}$ and the masks
+at $v$ applies; for $\ell\le P$ and $(\ell,i)\in D^u\setminus Q$ we have $i>J$, so $i+n>J$. Hence $K^u\subset C^u_r(y)$, and
+$C^s_r(x)\cap C^u_r(y)\supset K^s\cap K^u\ne\varnothing$.
+\end{proof}
+
+The same coordinates that give the local product structure produce large intersections at the fixed points.
+
+\begin{proposition}\label{prop:cantor}
+Let $x=(o,\alpha)$ be a fixed point of $f$ and $c>0$. Then $C^s_c(x)\cap C^u_c(x)$ contains a Cantor set. In particular
+$f$ is not cw$_F$-expansive.
+\end{proposition}
+
+\begin{proof}
+Choose $a\in(0,\kappa/8)$ so that \eqref{eq:equicont} holds with $r=c$, and choose $P$ with $2^{-P}<c/8$ and $r_{P+1}<a/2$.
+Let $D=\{(\ell,0):\ell>P\}$, and let $E^s$ and $E^u$ be the arcs $\{te_s:|t|\le a\}$ and $\{te_u:|t|\le a\}$ through $o$,
+taken modulo $\Z^2$. For $\ell>P$ the mask $H_\ell$ vanishes at the points $\pm r_\ell e_s\in E^s$ and $\pm r_\ell e_u\in E^u$,
+so by \cref{lem:chain} the sets $K^s=F(E^s\times\Omega_D(\alpha))$ and $K^u=F(E^u\times\Omega_D(\alpha))$ are continua; both
+contain $x$. Let $p=F(y',\omega)$ with $y'\in E^s$ and $\omega\in\Omega_D(\alpha)$, and let $n\ge0$. As in the proof of
+\cref{prop:product}, $d_B(G^ny',o)\le a$ gives
+$d(F(G^ny',S^n\omega),F(o,S^n\omega))<c/4$, and $F(o,S^n\omega)$ differs from $F(o,S^n\alpha)=f^nx$ only at levels $\ell>P$,
+which contribute less than $c/8$. Hence $K^s\subset C^s_c(x)$, and in the same way $K^u\subset C^u_c(x)$. Both contain the
+points $(o,\omega)=F(o,\omega)$, $\omega\in\Omega_D(\alpha)$, which form a set homeomorphic to $\{0,1\}^{\N}$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:cwexp,prop:product}, $f$ is continuum-wise hyperbolic, and by \cref{prop:fix} its fixed point set is a
+Cantor set; each fixed point has period $n$ for every $n$. The space $X$ is compact, metric and connected
+(\cref{lem:chain}). It is locally connected: given $x\in X$ and $\rho>0$, let $r=\rho/3$ and let $\delta<r$ be given by
+\cref{prop:product}. For $y$ with $d(x,y)<\delta$ the set $C^s_r(x)\cup C^u_r(y)$ is connected, contains $x$ and $y$, and lies
+in the ball of radius $r+\delta+r<\rho$ about $x$, because $C^s_r(x)$ lies within $r$ of $x$ and $C^u_r(y)$ within $r$ of $y$.
+So $X$ is connected im kleinen at every point, hence locally connected, and $X$ is a Peano continuum.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:notN}]
+A cw$_N$-hyperbolic homeomorphism has only finitely many fixed points \cite[Theorem~4.2]{ACCV}. Alternatively,
+\cref{prop:cantor} shows directly that $f$ is not cw$_N$-expansive for any $N$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Can a cw$_F$-hyperbolic homeomorphism have infinitely many fixed points? The proof of \cite[Theorem~4.2]{ACCV}
+uses the uniform bound $N$ to count the iterates $f^{-ik}(z)$, and a finite but unbounded intersection gives no
+contradiction there. Our construction cannot help: the coordinates that are free at the fixed points make
+$C^s_c(x)\cap C^u_c(x)$ uncountable (\cref{prop:cantor}). By \cite{ACOS} an example cannot be a surface homeomorphism.
+\item Is there a cw-hyperbolic homeomorphism of a closed manifold with infinitely many fixed points? Our space $X$ is
+built from countably many coordinates. By \cite{ACOS}, on a surface such a map could not be cw$_F$-hyperbolic.
+\item Does $f$ have jointly continuous stable and unstable holonomies in the sense of \cite{CR}? If it does, it answers
+\cite[Question~1]{COR} negatively. The masks switch coordinates on and off along the plaques, and it is not clear
+whether the holonomies between nearby plaques vary continuously.
+\item Does $f$ admit a measure of maximal entropy (\cite[Question~3]{COR})? The construction makes the fixed points far
+from isolated, so the averages over periodic points used for cw$_N$-hyperbolic maps in \cite{COR} are not available.
+\end{enumerate}
+
+\section*{Code and data availability}
+The results of this paper are proved by hand; no code or data were used in the proofs. The source files and the
+compiled paper are at
+\url{https://github.com/yspennstate/a-continuum-wise-hyperbolic-homeomorphism-with-a-cantor-set-of-fixed-points}.
+The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which \cite[Question~2]{ACCV} was taken. An OpenAI Codex session
+found the construction and wrote the first proof. A second Codex session, given the manuscript and its claim as an auditor,
+checked it step by step and gave an independent argument for the local product structure. A Claude Opus 5.5
+(Anthropic) session, with a second Claude model as reviewer, checked the proof and the citations, added the proof that $X$ is a Peano
+continuum and \cref{cor:notN}, and wrote the present text and the open problems. The questions, the definitions and
+\cite[Theorem~4.2]{ACCV} are due to Artigue, Carvalho, Cordeiro and Vieitez, building on Kato's continuum-wise expansive
+homeomorphisms~\cite{Kato93}; the new part is the example of
+\cref{thm:main}. No proof assistant was used. The human author directed and authorized the final release of this paper,
+stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{tabular}{p{0.34\linewidth}p{0.6\linewidth}}
+ Symbol & Meaning\\[2pt]
+ $W^s_c,W^u_c,C^s_c,C^u_c$ & Local stable and unstable sets and their components through the point.\\
+ $B,o,G,A,\lambda$ & Torus, its origin, the automorphism, its matrix, the expanding eigenvalue.\\
+ $e_s,e_u,\|\cdot\|_*,d_B,\kappa$ & Eigenvectors, the max norm in eigencoordinates, its metric on $B$, least lattice norm.\\
+ $r_\ell,H_\ell$ & Radius and tent mask of level $\ell$.\\
+ $\mathcal I,\Omega,S,w_{\ell,i}$ & Index set $\N\times\Z$, binary codes, the shift, metric weights.\\
+ $F,X,f,\pi$ & Masked coordinate map, its image, the homeomorphism, the projection to $B$.\\
+ $\Omega_D(\alpha)$ & Codes agreeing with $\alpha$ outside $D$.\\
+ $a,P,J,Q,\theta,\delta$ & Constants of the proof of \cref{prop:product}.\\
+ $u,v,z,E^s,E^u$ & Base points of $x,y$, their bracket, the stable and unstable arcs through it.\\
+ $D^s,D^u,K^s,K^u$ & Assigned discrepancies and the two continua.\\
+\end{tabular}
+
+\begin{thebibliography}{9}
+\bibitem{AAV} M.~Achigar, A.~Artigue and J.~Vieitez, New cw-expansive homeomorphisms of surfaces, \emph{Ann. Fac. Sci.
+Toulouse Math. (6)} \textbf{29} (2020), 221--246. doi:10.5802/afst.1630.
+\bibitem{ACS} R.~Arruda, B.~Carvalho and A.~Sarmiento, Continuum-wise hyperbolic homeomorphisms on surfaces,
+\emph{Discrete Contin. Dyn. Syst.} \textbf{44} (2024), 768--790. doi:10.3934/dcds.2023125.
+\bibitem{ACOS} R.~Arruda, B.~Carvalho, P.~Oprocha and A.~Sarmiento, Continuum-wise hyperbolicity is exactly the
+pseudo-Anosov dynamics with spine singularities, arXiv:2606.11943, 2026.
+\bibitem{ACCV} A.~Artigue, B.~Carvalho, W.~Cordeiro and J.~Vieitez, Continuum-wise hyperbolicity,
+\emph{J. Differential Equations} \textbf{378} (2024), 512--538. doi:10.1016/j.jde.2023.09.038. Numbering of
+definitions, questions and theorems as in arXiv:2011.08147.
+\bibitem{CR} B.~Carvalho and E.~Rego, Stable/unstable holonomies, density of periodic points, and transitivity for
+continuum-wise hyperbolic homeomorphisms, arXiv:2306.00524, 2023.
+\bibitem{COR} B.~Carvalho, P.~Oprocha and E.~Rego, Continuum-wise hyperbolicity, periodic shadowing, and measures of
+maximal entropy, \emph{Nonlinearity} \textbf{39} (2026), 055019. doi:10.1088/1361-6544/ae70b8. Numbering as in
+arXiv:2503.08991.
+\bibitem{Kato93} H.~Kato, Continuum-wise expansive homeomorphisms, \emph{Canad. J. Math.} \textbf{45} (1993), 576--598.
+doi:10.4153/CJM-1993-030-4.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
